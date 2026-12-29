@@ -126,7 +126,7 @@ export default function Home() {
         <div className="flex items-center gap-3 mb-6">
           <Terminal size={20} className="text-accent" />
 
-          <h2 className="text-xl font-semibold">Educatio</h2>
+          <h2 className="text-xl font-semibold">Education</h2>
 
           <div className="flex-1 h-px bg-border" />
         </div>
