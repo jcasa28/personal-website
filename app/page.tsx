@@ -1,69 +1,154 @@
+import Organization from "@/components/Organization";
+import Projects from "@/components/Projects";
+import { FileText, Mail, Terminal } from "lucide-react";
 import Image from "next/image";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="max-w-6xl mx-auto px-6 py-20">
+      {/* Profile */}
+      <div className="flex items-center gap-6">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src="/me.jpeg"
+          alt="Jesus Casasanta"
+          width={160}
+          height={160}
+          className="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover shrink-0"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        <div>
+          <div>
+            <p className="font-mono text-sm text-accent mb-2">$ whoami</p>
+
+            <h1 className="font-mono text-3xl sm:text-4xl font-bold tracking-tight">
+              Jesus Casasanta
+              <span className="text-accent animate-pulse">_</span>
+            </h1>
+
+            <p className="text-muted mt-2">Software Engineer · MSCS @ UNT</p>
+          </div>
+
+          {/* <p className="flex items-center gap-1 text-sm text-subtle mt-2">
+            <MapPin size={14} />
+            Dallas–Fort Worth, Texas
+          </p> */}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      {/* About */}
+      <div className="mt-10 space-y-4 text-muted leading-relaxed">
+        <p>
+          I&apos;m a Computer Science graduate student at the University of
+          North Texas.
+        </p>
+
+        <p>
+          I enjoy building software, contributing to open source, and
+          collaborating with other developers. I&apos;m always up for learning
+          and building something new.
+        </p>
+      </div>
+
+      {/* Social links */}
+      <div className="flex flex-wrap gap-6 mt-8 text-sm text-muted">
+        <a
+          href="https://github.com/jcasa28"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 hover:text-foreground transition-colors"
+        >
+          <FaGithub size={20} />
+          GitHub
+        </a>
+
+        <a
+          href="https://linkedin.com/in/TU_USUARIO"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 hover:text-foreground transition-colors"
+        >
+          <FaLinkedin size={20} />
+          LinkedIn
+        </a>
+
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 hover:text-foreground transition-colors"
+        >
+          <FileText size={20} />
+          Résumé
+        </a>
+        <a
+          href="mailto:jsuscasasanta@gmail.com"
+          className="flex items-center gap-2 hover:text-foreground transition-colors"
+        >
+          <Mail size={20} />
+          jsuscasasanta@gmail.com
+        </a>
+      </div>
+
+      {/* <Contact /> */}
+
+      <Projects />
+
+      {/* Experience */}
+      <section className="mt-16">
+        <div className="flex items-center gap-3 mb-6">
+          <Terminal size={20} className="text-accent" />
+
+          <h2 className="text-xl font-semibold">Experience</h2>
+
+          <div className="flex-1 h-px bg-border" />
         </div>
-      </main>
-    </div>
+
+        <div className="space-y-6">
+          <Organization
+            name="Citi"
+            role="Production Support Summer Analyst"
+            date="Summer 2025"
+            logo="/logos/citi.gif"
+          />
+
+          <Organization
+            name="Apple"
+            logo="/logos/apple.jpg"
+            role="Specialist / Operations"
+            date="2024 – 2025"
+          />
+        </div>
+      </section>
+
+      {/* Education */}
+      <section className="mt-12">
+        <div className="flex items-center gap-3 mb-6">
+          <Terminal size={20} className="text-accent" />
+
+          <h2 className="text-xl font-semibold">Educatio</h2>
+
+          <div className="flex-1 h-px bg-border" />
+        </div>
+
+        <div className="space-y-6">
+          <Organization
+            name="University of North Texas"
+            logo="/logos/unt.jpeg"
+            role="M.S. Computer Science"
+            date="Present"
+          />
+
+          <Organization
+            name="Florida International University"
+            logo="/logos/fiu.jpg"
+            role="B.A. Computer Science"
+            date="2026"
+            credentialUrl="https://onestop.fiu.edu/registration/academic-records/digital-diplomas/validation/index.html"
+            credentialCode="265T-L2I6-JPAC"
+          />
+        </div>
+      </section>
+    </main>
   );
 }
